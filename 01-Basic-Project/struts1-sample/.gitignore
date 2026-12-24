@@ -1,0 +1,22 @@
+# Build
+build/
+target/
+bin/
+*.class
+*.war
+*.ear
+
+# Eclipse
+.metadata/
+Servers/
+
+# Backup
+*.bak
+
+# Log
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
