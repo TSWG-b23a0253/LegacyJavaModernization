@@ -1,4 +1,4 @@
-# ServerReplace2026 - Struts 1 基本検証環境
+# ServerReplaceOpenLiberty - Struts 1 基本検証環境
 
 ## 1. 概要
 
@@ -110,8 +110,8 @@ WSL上で以下を実行する。
 
 ```bash
 cd ~/workspace
-git clone git@github.com:TSWG-b23a0253/ServerReplace2026.git
-cd ServerReplace2026
+git clone git@github.com:TSWG-b23a0253/ServerReplaceOpenLiberty.git
+cd ServerReplaceOpenLiberty
 cd 01-Basic-Project/struts1-sample
 ```
 
@@ -157,7 +157,7 @@ Servlet APIはコンパイル専用とし、WEB-INF/libには配置しない。�
 取り込み先の例（ユーザー名は各自のWSL環境に合わせる）。
 
 ```text
-\\wsl.localhost\Ubuntu-24.04\home\<WSLユーザー名>\workspace\ServerReplace2026\01-Basic-Project\struts1-sample
+\\wsl.localhost\Ubuntu-24.04\home\<WSLユーザー名>\workspace\ServerReplaceOpenLiberty\01-Basic-Project\struts1-sample
 ```
 
 プロジェクトの `Properties` で以下を確認する。

@@ -47,7 +47,7 @@ Ubuntu 24.04の既存Dockerを利用する。稼働中のMySQL・PostgreSQLは�
 docker --version
 docker compose version
 docker ps
-cd ~/workspace/ServerReplace2026/05-Docker-Environment
+cd ~/workspace/ServerReplaceOpenLiberty/05-Docker-Environment
 mkdir -p config packages
 docker pull almalinux:10
 ```
@@ -279,7 +279,7 @@ Docker上で手動構築と同じOS・Java・Tomcatの基本動作を確認で�
 ## 16. Git登録
 
 ```bash
-cd ~/workspace/ServerReplace2026
+cd ~/workspace/ServerReplaceOpenLiberty
 git status --short
 git add 05-Docker-Environment/
 git diff --cached --stat

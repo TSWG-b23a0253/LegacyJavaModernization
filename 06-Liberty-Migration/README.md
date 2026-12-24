@@ -86,7 +86,7 @@ AlmaLinux 10・Temurin 8・Dockerを維持し、Tomcat 9からOpen Libertyへ移
 
 ```bash
 
-cd ~/workspace/ServerReplace2026/06-Liberty-Migration
+cd ~/workspace/ServerReplaceOpenLiberty/06-Liberty-Migration
 
 mkdir -p config packages
 
@@ -568,7 +568,7 @@ CWWKS3103W: There are no users defined for the BasicRegistry configuration of ID
 
 ```bash
 
-cd ~/workspace/ServerReplace2026
+cd ~/workspace/ServerReplaceOpenLiberty
 
 git add 06-Liberty-Migration/
 
