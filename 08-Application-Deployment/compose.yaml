@@ -1,12 +1,13 @@
+
 services:
 
   liberty:
 
-    # 07で作成したDockerイメージを使用
-    image: struts1-liberty-java25:1.0
+    # Docker Hubに登録したDockerイメージを使用
+    image: b23a0253/struts1-liberty-java25:1.0
 
-    # ローカルのDockerイメージを使用
-    pull_policy: never
+    # ローカルに存在しない場合はDocker Hubから取得
+    pull_policy: missing
 
     # コンテナ名
     container_name: struts1-liberty-app
@@ -34,3 +35,4 @@ services:
 
     # 自動再起動設定
     restart: "no"
+
