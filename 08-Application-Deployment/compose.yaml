@@ -1,0 +1,36 @@
+services:
+
+  liberty:
+
+    # 07で作成したDockerイメージを使用
+    image: struts1-liberty-java25:1.0
+
+    # ローカルのDockerイメージを使用
+    pull_policy: never
+
+    # コンテナ名
+    container_name: struts1-liberty-app
+
+    # ポート設定
+    ports:
+      - "127.0.0.1:9082:9080"
+      - "127.0.0.1:9445:9443"
+
+    # メモリ使用量の上限
+    mem_limit: 2g
+
+    # CPU使用量の上限
+    cpus: 2.0
+
+    # 環境変数
+    environment:
+      TZ: Asia/Tokyo
+      keystore_password: ${KEYSTORE_PASSWORD}
+      ltpa_keys_password: ${LTPA_KEYS_PASSWORD}
+
+    # アプリケーションのデプロイ設定
+    volumes:
+      - ./apps:/opt/liberty/wlp/usr/servers/defaultServer/dropins:ro
+
+    # 自動再起動設定
+    restart: "no"

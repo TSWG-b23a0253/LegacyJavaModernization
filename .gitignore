@@ -88,3 +88,26 @@ docker-compose.override.yml
 *.cache
 *.swp
 *.swo
+
+
+
+# ビルド成果物
+**/build/
+**/dist/
+**/target/
+*.class
+*.war
+
+# ダウンロードパッケージ
+*.tar.gz
+*.zip
+
+# セキュリティ設定
+.env
+
+# ログファイル
+*.log
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db

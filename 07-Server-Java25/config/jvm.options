@@ -1,0 +1,11 @@
+# JVM初期ヒープサイズ
+-Xms256m
+
+# JVM最大ヒープサイズ
+-Xmx1024m
+
+# 文字コード設定
+-Dfile.encoding=UTF-8
+
+# タイムゾーン設定
+-Duser.timezone=Asia/Tokyo

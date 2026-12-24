@@ -1,0 +1,34 @@
+services:
+
+  liberty:
+
+    # Dockerビルド設定
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # イメージ名
+    image: struts1-liberty:1.0
+
+    # コンテナ名
+    container_name: struts1-liberty
+
+    # ポート設定
+    ports:
+      - "127.0.0.1:9080:9080"
+      - "127.0.0.1:9443:9443"
+
+    # メモリ使用量の上限
+    mem_limit: 2g
+
+    # CPU使用量の上限
+    cpus: 2.0
+
+    # 環境変数
+    environment:
+      TZ: Asia/Tokyo
+      keystore_password: ${KEYSTORE_PASSWORD}
+      ltpa_keys_password: ${LTPA_KEYS_PASSWORD}
+
+    # 自動再起動設定
+    restart: "no"

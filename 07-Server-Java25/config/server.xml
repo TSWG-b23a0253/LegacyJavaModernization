@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<server description="Struts1 Liberty Server">
+
+    <!-- Java EE 7の機能を有効化 -->
+    <featureManager>
+        <feature>javaee-7.0</feature>
+    </featureManager>
+
+    <!-- HTTP・HTTPS接続設定 -->
+    <httpEndpoint
+        id="defaultHttpEndpoint"
+        host="*"
+        httpPort="9080"
+        httpsPort="9443" />
+
+    <!-- ユーザーレジストリ設定 -->
+    <basicRegistry
+        id="basic"
+        realm="BasicRealm" />
+
+    <!-- アプリケーションの自動検出設定 -->
+    <applicationMonitor
+        updateTrigger="polled"
+        pollingRate="500ms" />
+
+    <!-- ログ出力設定 -->
+    <logging
+        consoleLogLevel="INFO"
+        maxFileSize="20"
+        maxFiles="5" />
+
+</server>

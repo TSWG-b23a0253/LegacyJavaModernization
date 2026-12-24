@@ -1,0 +1,31 @@
+services:
+
+  tomcat:
+
+    # Dockerビルド設定
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # イメージ名
+    image: struts1-tomcat9:1.0
+
+    # コンテナ名
+    container_name: struts1-tomcat9
+
+    # ポート設定
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    # メモリ使用量の上限
+    mem_limit: 2g
+
+    # CPU使用量の上限
+    cpus: 2.0
+
+    # 環境変数
+    environment:
+      TZ: Asia/Tokyo
+
+    # 自動再起動設定
+    restart: "no"
