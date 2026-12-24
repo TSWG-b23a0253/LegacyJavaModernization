@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="struts1-sample" default="build" basedir=".">
+
+    <!-- ビルド設定ファイルの読み込み -->
+    <loadproperties srcFile="build.properties"
+                    encoding="UTF-8"/>
+
+    <!-- コンパイル時のクラスパス -->
+    <path id="compile.classpath">
+
+        <!-- コンパイル専用ライブラリ -->
+        <fileset dir="${lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+
+        <!-- Webアプリケーション用ライブラリ -->
+        <fileset dir="${web.lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+
+    </path>
+
+    <!-- ビルド成果物の削除 -->
+    <target name="clean" description="ビルド成果物の削除">
+
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+
+    </target>
+
+    <!-- ビルド環境の初期化 -->
+    <target name="init" description="ビルド環境の初期化">
+
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+
+    </target>
+
+    <!-- Javaソースのコンパイル -->
+    <target name="compile"
+            depends="init"
+            description="Javaソースのコンパイル">
+
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               source="${compile.java.version}"
+               target="${compile.java.version}"
+               encoding="${encoding}"
+               includeantruntime="false"
+               debug="true"
+               fork="true"
+               executable="${jdk.home}/bin/javac.exe">
+
+            <classpath refid="compile.classpath"/>
+
+        </javac>
+
+    </target>
+
+    <!-- client.jarの生成 -->
+    <target name="jar"
+            depends="compile"
+            description="JARファイルの生成">
+
+        <jar destfile="${dist.dir}/${jar.name}"
+             basedir="${classes.dir}"/>
+
+    </target>
+
+    <!-- デプロイ用Webアプリケーションの生成 -->
+    <target name="deploy"
+            depends="jar"
+            description="デプロイ用ファイルの生成">
+
+        <!-- 古いデプロイ成果物の削除 -->
+        <delete dir="${deploy.dir}"/>
+
+        <!-- Webコンテンツのコピー -->
+        <copy todir="${deploy.dir}">
+            <fileset dir="${web.dir}">
+                <exclude name="WEB-INF/classes/**"/>
+                <exclude name="WEB-INF/lib/${jar.name}"/>
+            </fileset>
+        </copy>
+
+        <!-- 生成したclient.jarの配置 -->
+        <copy file="${dist.dir}/${jar.name}"
+              todir="${deploy.dir}/WEB-INF/lib"/>
+
+        <echo message="Deploy files created."/>
+        <echo message="Output: ${deploy.dir}"/>
+
+    </target>
+
+    <!-- 全体ビルド -->
+    <target name="build"
+            depends="clean,deploy"
+            description="クリーンビルド">
+
+        <echo message="Build completed."/>
+        <echo message="JAR: ${dist.dir}/${jar.name}"/>
+        <echo message="Deploy: ${deploy.dir}"/>
+
+    </target>
+
+</project>

@@ -1,0 +1,23 @@
+# Mavenビルド成果物
+/target/
+
+# Ant・Gradleビルド成果物
+/build/
+/dist/
+
+# Eclipseによる意図しない生成ディレクトリ
+/tools/maven-build/
+
+# Javaコンパイル済みファイル
+*.class
+
+# アプリケーション成果物
+*.jar
+*.war
+
+# ログファイル
+*.log
+
+# OS関連ファイル
+.DS_Store
+Thumbs.db

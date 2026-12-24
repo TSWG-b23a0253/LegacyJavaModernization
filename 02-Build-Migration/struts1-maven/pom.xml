@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                        https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- プロジェクト情報 -->
+    <groupId>struts1-maven</groupId>
+    <artifactId>struts1-maven</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <name>struts1-maven</name>
+    <description>Struts1 Maven Migration Sample</description>
+
+    <!-- 共通設定 -->
+    <properties>
+
+        <!-- 文字コード -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Javaバージョン -->
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+
+        <!-- コンパイル用JDK -->
+        <jdk.home>C:/tools/java/zulu8</jdk.home>
+
+        <!-- ライブラリバージョン -->
+        <struts.version>1.3.10</struts.version>
+        <servlet.version>3.1.0</servlet.version>
+
+        <!-- JARファイル名 -->
+        <client.jar.name>client</client.jar.name>
+
+        <!-- ビルド成果物のデフォルト出力先 -->
+        <build.output.dir>${project.basedir}/target</build.output.dir>
+
+    </properties>
+
+    <!-- 依存ライブラリ -->
+    <dependencies>
+
+        <!-- Struts Core -->
+        <dependency>
+            <groupId>org.apache.struts</groupId>
+            <artifactId>struts-core</artifactId>
+            <version>${struts.version}</version>
+        </dependency>
+
+        <!-- Struts Taglib -->
+        <dependency>
+            <groupId>org.apache.struts</groupId>
+            <artifactId>struts-taglib</artifactId>
+            <version>${struts.version}</version>
+        </dependency>
+
+        <!-- Servlet API（コンパイル専用） -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>${servlet.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ビルド設定 -->
+    <build>
+
+        <!-- ビルド成果物の出力先 -->
+        <directory>${build.output.dir}</directory>
+
+        <!-- Javaソースディレクトリ -->
+        <sourceDirectory>src</sourceDirectory>
+
+        <!-- テストソースディレクトリ -->
+        <testSourceDirectory>test</testSourceDirectory>
+
+        <!-- リソースディレクトリ -->
+        <resources>
+            <resource>
+                <directory>resources</directory>
+            </resource>
+        </resources>
+
+        <!-- テストリソースディレクトリ -->
+        <testResources>
+            <testResource>
+                <directory>test-resources</directory>
+            </testResource>
+        </testResources>
+
+        <!-- WARファイル名 -->
+        <finalName>struts1-maven</finalName>
+
+        <!-- ビルドプラグイン -->
+        <plugins>
+
+            <!-- Javaソースのコンパイル -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+
+                <configuration>
+
+                    <!-- 外部のJavaコンパイラを使用する -->
+                    <fork>true</fork>
+
+                    <!-- Azul Zulu 8のコンパイラを指定する -->
+                    <executable>${jdk.home}/bin/javac.exe</executable>
+
+                    <!-- 文字コード -->
+                    <encoding>${project.build.sourceEncoding}</encoding>
+
+                </configuration>
+            </plugin>
+
+            <!-- コンパイル済みクラスのJAR生成 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+
+                <executions>
+                    <execution>
+
+                        <!-- JAR生成処理の識別子 -->
+                        <id>create-client-jar</id>
+
+                        <!-- WAR生成前に実行する -->
+                        <phase>prepare-package</phase>
+
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+
+                        <configuration>
+
+                            <!-- JARファイル名 -->
+                            <finalName>${client.jar.name}</finalName>
+
+                            <!-- WARとは別の成果物として扱う -->
+                            <classifier>classes</classifier>
+
+                            <!-- コンパイル済みクラスの格納先 -->
+                            <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+
+                            <!-- JARファイルの出力先 -->
+                            <outputDirectory>${project.build.directory}</outputDirectory>
+
+                            <!-- Mavenの管理情報を含めない -->
+                            <archive>
+                                <addMavenDescriptor>false</addMavenDescriptor>
+                            </archive>
+
+                        </configuration>
+
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- JARファイルの名称統一 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+
+                <executions>
+                    <execution>
+
+                        <!-- JARコピー処理の識別子 -->
+                        <id>copy-client-jar</id>
+
+                        <!-- JAR生成後、WAR生成前に実行する -->
+                        <phase>prepare-package</phase>
+
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+
+                        <configuration>
+                            <target>
+
+                                <!-- client-classes.jarをclient.jarとしてコピーする -->
+                                <copy
+                                    file="${project.build.directory}/${client.jar.name}-classes.jar"
+                                    tofile="${project.build.directory}/${client.jar.name}.jar"
+                                    overwrite="true"/>
+
+                            </target>
+                        </configuration>
+
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Webアプリケーションの生成 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+
+                <configuration>
+
+                    <!-- Webコンテンツの格納先 -->
+                    <warSourceDirectory>WebContent</warSourceDirectory>
+
+                    <!-- WARプラグインによるJARの自動生成を無効化する -->
+                    <archiveClasses>false</archiveClasses>
+
+                    <!-- 手動配置したライブラリを除外する -->
+                    <warSourceExcludes>WEB-INF/lib/**,WEB-INF/classes/**</warSourceExcludes>
+
+                    <!-- classファイルとJARの二重格納を防止する -->
+                    <packagingExcludes>WEB-INF/classes/**</packagingExcludes>
+
+                    <!-- 生成したclient.jarをWARに格納する -->
+                    <webResources>
+                        <resource>
+
+                            <!-- client.jarの参照先 -->
+                            <directory>${project.build.directory}</directory>
+
+                            <!-- WAR内の格納先 -->
+                            <targetPath>WEB-INF/lib</targetPath>
+
+                            <!-- 格納対象のファイル -->
+                            <includes>
+                                <include>${client.jar.name}.jar</include>
+                            </includes>
+
+                        </resource>
+                    </webResources>
+
+                    <!-- Mavenの管理情報を成果物に含めない -->
+                    <archive>
+                        <addMavenDescriptor>false</addMavenDescriptor>
+                    </archive>
+
+                </configuration>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+    <!-- ビルドプロファイル -->
+    <profiles>
+
+        <!-- Windowsローカルビルド用 -->
+        <profile>
+
+            <!-- プロファイル識別子 -->
+            <id>windows-build</id>
+
+            <!-- プロファイル固有の設定 -->
+            <properties>
+
+                <!-- WSLのファイルアクセス問題を回避する -->
+                <build.output.dir>C:/tools/maven-build/struts1-maven</build.output.dir>
+
+            </properties>
+
+        </profile>
+
+    </profiles>
+
+</project>
