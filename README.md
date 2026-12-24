@@ -1,4 +1,4 @@
-# ServerReplaceOpenLiberty
+# LegacyJavaModernization
 
 ## 1. 概要
 
@@ -30,7 +30,7 @@ AlmaLinux は RHEL の比較検証用として採用したものであり、実�
 ## 3. ディレクトリ構成
 
 ```text
-ServerReplaceOpenLiberty/
+LegacyJavaModernization/
 ├── README.md
 ├── .gitignore
 ├── 01-Basic-Project/
@@ -140,14 +140,14 @@ Eclipse で `03-Client-Java25/struts1-maven-java25` を対象に Maven ビルド
 07 の README に従って必要な Java/Liberty アーカイブを準備し、イメージを構築する。
 
 ```bash
-cd ~/workspace/ServerReplaceOpenLiberty/07-Server-Java25
+cd ~/workspace/LegacyJavaModernization/07-Server-Java25
 docker compose build
 ```
 
 ### 7.3 WAR の配置と起動
 
 ```bash
-cd ~/workspace/ServerReplaceOpenLiberty/08-Application-Deployment
+cd ~/workspace/LegacyJavaModernization/08-Application-Deployment
 mkdir -p apps
 cp /mnt/c/tools/maven-build/struts1-maven-java25/struts1-maven-java25.war apps/
 

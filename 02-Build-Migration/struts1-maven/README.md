@@ -106,7 +106,7 @@ Run → Run Configurations → Maven Build を開く。
 | 項目 | 設定値 |
 |---|---|
 | Name | struts1-maven |
-| Base directory | Z:\ServerReplaceOpenLiberty\02-Build-Migration\struts1-maven |
+| Base directory | Z:\LegacyJavaModernization\02-Build-Migration\struts1-maven |
 | Goals | clean package |
 | Profiles | windows-build |
 | Maven Runtime | EMBEDDED |

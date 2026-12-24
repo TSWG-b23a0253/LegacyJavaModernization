@@ -84,7 +84,7 @@
 
 ```bash
 
-cd ~/workspace/ServerReplaceOpenLiberty/07-Server-Java25
+cd ~/workspace/LegacyJavaModernization/07-Server-Java25
 
 mkdir -p config packages
 
@@ -652,7 +652,7 @@ Java 8版Liberty比：メモリ176.3MiB減（30.6%減）、イメージ0.30GB増
 
 ```bash
 
-cd ~/workspace/ServerReplaceOpenLiberty
+cd ~/workspace/LegacyJavaModernization
 
 git add 07-Server-Java25/
 
